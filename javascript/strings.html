@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+<script>
+    let string1 = 'i'
+    let string2 = 'love'
+    let string3 = 'javascript'
+    let string4 = '.'
+    console.log(string1 + ' ' + string2 + ' ' + string3 + string4)
+    //string interpollation uses backtick quote
+    let sentence2 = `${string1} ${string2} ${string3}${string4}`
+    console.log(sentence2);
+    //t sum of 4 an 20 is 24
+    let phrase1 = 'the sum of'
+    let a = 4
+    let b = 20
+    let phrase2 = 'is'
+
+
+
+    let sentence3 = phrase1 + ' ' + a + ' ' + 'and' + ' ' + b + ' ' + phrase2 + ' ' + (a + b)
+    console.log(sentence3)
+    //using string interpollTION
+    let value = `the sum of`
+    let c = 4
+    let d = 20
+    let varane = `is`
+
+
+    let sentence4 = `${value} ${c} and ${d} ${varane} ${c + d}`
+    console.log(sentence4)
+
+
+
+    //string length
+    let string = 'javascript'
+    console.log(string.length)
+
+
+
+
+
+    //STRING METHODS
+    //a function inside of n object is called a method
+
+    //let studentObj = {
+    // name: 'tolu',
+    // class:'ss2A',
+    //  talk: function (params) {
+    //     console.log('i am tal')
+    // }
+    //}
+
+
+    let myName = 'korede'
+    let CapitalizedName = myName.toUpperCase()
+    console.log(CapitalizedName)
+
+
+    let lowercaseName = CapitalizedName.toLowerCase()
+    console.log(lowercaseName)
+
+
+
+
+    //substr method
+    let myString = 'java is great'
+    let subString = myString.substr(8, 4)
+    console.log(subString);
+
+
+
+    //time is good
+    let mySentence = '      God is good, all the time    '
+    let Stringssss = mySentence.substr(21, 4)
+    console.log(Stringssss)
+
+
+    let Strings = mySentence.substr(4, 2)
+    console.log(Strings)
+
+
+    let Stringss = mySentence.substr(7, 4)
+    console.log(Stringss)
+
+    let sentence5 = `${Stringssss} ${Strings} ${Stringss}`
+    console.log(sentence5)
+
+
+
+
+    //Split-type casting coberts a string itnto an array
+    let sentenceArr = mySentence.split('good, ')   //js is very case sesitive       coming back to this
+    //letSentenceArr = mySentence.split() generalized function of split
+    console.log(sentenceArr);
+
+
+
+    //trim  remves spaces at the beginning and end of a string
+    console.log(mySentence)
+    let newVar = mySentence.trimEnd()
+    console.log(newVar);
+
+
+
+    //includes
+
+
+    let word = '30 Days Of JavaScript'
+    console.log(word);
+    console.log(word[6])
+
+    console.log(word.includes('Days'))     // true
+    console.log(word.includes('days'))     // false - it is case sensitive!
+    console.log(word.includes('Script'))   // true
+    console.log(word.includes('script'))   // false
+    console.log(word.includes('java'))     // false
+    console.log(word.includes('Java'))     // true
+
+
+    //relace replaceAll
+
+    let NewVal = word.replaceAll('Javascript', 'Python')
+    console.log(NewVal);
+
+
+
+
+
+    //classwork
+    let OurString = 'I love to  eat jollof rice'
+    console.log(OurString);
+
+    let MyStringssss = OurString.replace('I love to  eat jollof rice', 'I love to eat jollof rice')
+    console.log(MyStringssss)
+
+
+
+    //CharAt
+
+    console.log(OurString.charAt(5));
+
+
+    //repeat
+    
+    let string8 = '*'
+    console.log(string8.repeat(5));
+
+
+
+    //Math
+
+    Math.floor(4.5)
+    console.log(Math.floor(4,5));
+
+    Math.ceil(4.5)
+    console.log(Math.ceil(4.5));
+
+    Math.round(4.48)
+console.log(Math.round(4.48))    
+    
+console.log(Math.sqrt(25));
+
+
+
+//math.random
+
+
+console.log(Math.random());  //
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
