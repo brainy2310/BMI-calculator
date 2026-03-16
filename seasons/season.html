@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Months and their seasons</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-image: url(cover.jpg);
+            animation: translateBackground 11s linear infinite;
+        }
+
+        @keyframes translateBackground {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+
+        .container {
+            /* background: rgba(255, 255, 255, 0.85); */
+            /* background-color: rgba(255, 255, 0, 0.227); */
+            background-color: rgba(0, 0, 0, 0.734);
+            height: 50vh;
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 18px rgb(0, 0, 0);
+          
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .container h2{
+            font-size:80px;
+            /* color:rgba(255, 0, 0, 0.479); */
+            color: rgba(255, 255, 0, 0.649);
+        }
+        .images {
+            display: none;
+        }
+        .output{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+             align-items: center;
+            justify-content: center;
+        }
+        .output button{
+            font-size: 30px;
+            cursor: pointer;
+            border-radius: 40px;
+             padding: 10px;
+    
+        }
+         .output button:hover{
+            background-color: rgba(0, 0, 255, 0.135);
+         }
+        .input{
+            width: 290px;
+            height: 50px;
+            font-size: 30px;
+            border-radius: 40px;
+            padding: 10px;
+            background-color:rgba(165, 42, 42, 0.249);
+            color:honeydew;
+        }
+        #message{
+            font-size: 80px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Months and their Seasons</h2>
+        <div class="output" id="output">
+            <input type="month" class="input" placeholder="Enter month" id="useinput">
+            <button onclick="display()">Get Season</button>
+            <p id="message"></p>
+
+        </div>
+        <div class="images">
+            <img src="spring.jpg" alt="Spring" style="display: none;">
+            <img src="summer.jpg" alt="Summer" style="display: none;">
+            <img src="autumn.jpg" alt="Autumn" style="display: none;">
+            <img src="winter.jpg" alt="Winter" style="display: none;">
+        </div>
+    </div>
+</body>
+
+</html>
+<script>
+    function display() {
+        const input = document.getElementById('useinput');
+        const value = input.value;
+        if (!value) {
+            alert('Please select a month.');
+            return;
+        }
+        const month = parseInt(value.split('-')[1], 10);
+
+        let backgroundImage;
+
+        if (month === 12 || month === 1 || month === 2) {
+            backgroundImage = 'winter.jpg';
+            document.getElementById('message').innerHTML = 'This is Winter.'
+        } else if (month === 3 || month === 4 || month === 5) {
+            backgroundImage = 'spring.jpg';
+              document.getElementById('message').innerHTML = 'This is Spring.'
+        } else if (month === 6 || month === 7 || month === 8) {
+            backgroundImage = 'summer.jpg';
+            document.getElementById('message').innerHTML = 'This is Summer.'
+        } else {
+            backgroundImage = 'autumn.jpg';
+              document.getElementById('message').innerHTML = 'This is Autumn.'
+        }
+
+        document.body.style.backgroundImage = `url('${backgroundImage}')`;
+    }
+</script>
