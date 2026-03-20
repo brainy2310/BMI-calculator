@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="changeBackground()">Change</button>
+</body>
+</html>
+<script>
+    function changeBackground() {
+        let body = document.body;
+        const currentColor = body.style.backgroundColor;
+        
+        if (currentColor === "black") {
+            body.style.backgroundColor = "white";
+        } else {
+            body.style.backgroundColor = "black";
+        }
+    }
+</script>
