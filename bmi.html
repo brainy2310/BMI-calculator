@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+        }
+        /* body {
+  margin: 0;
+height: 80vh;
+width: 200px;
+  background-image: url('sport-equipment.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  text-shadow: 0 0 5px rgba(0,0,0,0.8);
+      border: 1px solid #fff;
+} */
+ body{
+    margin: 0;
+    min-height: 100vh;
+    background-image: url('sport-equipment.jpg');
+    background-position: 0% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    animation: bgPan 15s ease-in-out infinite alternate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(0,0,0,0.8);
+    width:100%;
+ }
+ 
+@keyframes bgPan {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: rgba(255,255,255,0.85);
+  color: #000;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="func">
+            <input type="number" id="weight" placeholder="Enter your weight in kg">
+            <input type="number" id="height" placeholder="Enter your height in m">
+        </div>
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <input type="text" id="result" readonly>
+    </div>
+</body>
+</html>
+<script>
+function calculateBMI() {
+    let weight = parseFloat(document.getElementById('weight').value);
+    let height = parseFloat(document.getElementById('height').value);
+    if (isNaN(weight) || isNaN(height) || height <= 0) {
+        document.getElementById('result').value = 'Invalid input';
+        return;
+    }
+    let bmi = weight / (height * height);
+    document.getElementById('result').value = bmi.toFixed(2);
+
+    if(bmi < 18.5) {
+        document.getElementById('result').value += " (Underweight)";
+    } else if(bmi >= 18.5 && bmi < 24.9) {
+        document.getElementById('result').value += " (Normal weight)";
+    } else if(bmi >= 25 && bmi < 29.9) {
+        document.getElementById('result').value += " (Overweight)";
+    } else {
+        document.getElementById('result').value += " (Obesity)";
+    }
+}
+</script>
